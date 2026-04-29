@@ -1,0 +1,35 @@
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+  </head>
+
+  <body style="margin:0; overflow:hidden;">
+
+    <a-scene 
+      embedded 
+      xr-mode-ui="enabled: true"
+      renderer="colorManagement: true"
+    >
+
+      <!-- Lighting (important for visibility) -->
+      <a-light type="ambient" intensity="1"></a-light>
+
+      <!-- Your model -->
+      <a-assets>
+        <a-asset-item id="bell" src="Models/ARBELL.glb"></a-asset-item>
+      </a-assets>
+
+      <!-- Place object in front of camera -->
+      <a-entity 
+        gltf-model="#bell"
+        position="0 0 -1.5"
+        scale="0.2 0.2 0.2">
+      </a-entity>
+
+      <!-- Camera -->
+      <a-entity camera position="0 1.6 0"></a-entity>
+
+    </a-scene>
+
+  </body>
+</html>
